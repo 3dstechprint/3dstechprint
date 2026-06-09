@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3DS TechPrint - Manufatura Aditiva Profissional</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #e63946;
+            --primary-dark: #d62828;
+            --secondary: #1a1a1a;
+            --accent: #f77f88;
+            --light: #f5f5f5;
+            --gray: #707070;
+            --text: #2d2d2d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Geist', sans-serif;
+            color: var(--text);
+            line-height: 1.7;
+            background-color: #ffffff;
+        }
+
+        /* ============ HEADER ============ */
+        header {
+            background-color: white;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #e5e5e5;
+            backdrop-filter: blur(10px);
+            background-color: rgba(255, 255, 255, 0.95);
+        }
+
+        .navbar {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--secondary);
+            text-decoration: none;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        nav {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .btn-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 0.65rem 1.8rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-header:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(230, 57, 70, 0.2);
+        }
+
+        /* ============ HERO SECTION ============ */
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 7rem 2rem;
+            background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(230, 57, 70, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-subtitle {
+            display: inline-block;
+            background-color: #fee;
+            color: var(--primary);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+            line-height: 1.15;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero-description {
+            font-size: 1.15rem;
+            color: var(--gray);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+            max-width: 600px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .btn-main {
+            background-color: var(--primary);
+            color: white;
+            padding: 1.1rem 2.8rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-main:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px rgba(230, 57, 70, 0.25);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--secondary);
+            padding: 1.1rem 2.8rem;
+            border: 2px solid var(--secondary);
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--secondary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e5e5e5;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 0.5rem;
+        }
+
+        /* ============ SERVICES SECTION ============ */
+        .services {
+            padding: 6rem 2rem;
+            background-color: #ffffff;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-label {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            letter-spacing: -0.5px;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, #ffffff 0%, #fafafa 100%);
+            padding: 2.5rem;
+            border-radius: 12px;
+            border: 1px solid #e5e5e5;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background-color: var(--primary);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+            transform-origin: top;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            border-color: var(--primary);
+        }
+
+        .service-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background-color: #fee;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .service-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+            font-weight: 700;
+        }
+
+        .service-card p {
+            color: var(--gray);
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        /* ============ CAPABILITIES SECTION ============ */
+        .capabilities {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+        }
+
+        .capabilities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .capability-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid #e5e5e5;
+            text-align: center;
+        }
+
+        .capability-item strong {
+            display: block;
+            color: var(--secondary);
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .capability-item p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .material-badge {
+            display: inline-block;
+            background-color: #fee;
+            color: var(--primary);
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin: 0.3rem;
+        }
+
+        /* ============ PROCESS SECTION ============ */
+        .process {
+            padding: 6rem 2rem;
+            background-color: #ffffff;
+        }
+
+        .timeline {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 2rem;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 60px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary) 0%, transparent 100%);
+            z-index: 0;
+        }
+
+        @media (max-width: 768px) {
+            .timeline::before {
+                display: none;
+            }
+        }
+
+        .timeline-step {
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-circle {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 8px 20px rgba(230, 57, 70, 0.2);
+        }
+
+        .timeline-step h3 {
+            font-size: 1.2rem;
+            color: var(--secondary);
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+        }
+
+        .timeline-step p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* ============ FAQ SECTION ============ */
+        .faq {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+        }
+
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            margin-bottom: 1rem;
+            border: 1px solid #e5e5e5;
+            border-radius: 10px;
+            overflow: hidden;
+            background-color: white;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .faq-question {
+            background-color: white;
+            padding: 1.8rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--secondary);
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+
+        .faq-question:hover {
+            background-color: #f9f9f9;
+        }
+
+        .faq-question.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .faq-arrow {
+            transition: transform 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .faq-question.active .faq-arrow {
+            transform: rotate(-180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            padding: 0 1.8rem;
+            color: var(--gray);
+            background-color: white;
+            line-height: 1.8;
+        }
+
+        .faq-answer.active {
+            max-height: 500px;
+            padding: 1.8rem;
+        }
+
+        /* ============ CTA SECTION ============ */
+        .cta-section {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, var(--secondary) 0%, #2a2a2a 100%);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(230, 57, 70, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-section h2 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .cta-section p {
+            font-size: 1.15rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+            line-height: 1.8;
+        }
+
+        .cta-section .btn-main {
+            background-color: var(--primary);
+            font-size: 1.05rem;
+            padding: 1.2rem 3rem;
+        }
+
+        /* ============ FOOTER ============ */
+        footer {
+            background-color: var(--secondary);
+            color: white;
+            padding: 4rem 2rem;
+            border-top: 2px solid var(--primary);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h4 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .footer-section p {
+            color: #aaa;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: #aaa;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.8rem;
+            transition: color 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            width: 40px;
+            height: 40px;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(230, 57, 70, 0.1);
+            color: var(--primary);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            margin-bottom: 0;
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 768px) {
+            nav {
+                gap: 1rem;
+                font-size: 0.85rem;
+            }
+
+            .hero {
+                padding: 4rem 1.5rem;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-description {
+                font-size: 1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn-main, .btn-secondary {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .cta-section h2 {
+                font-size: 2rem;
+            }
+
+            .hero-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .navbar {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+
+            nav {
+                width: 100%;
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            nav a, .btn-header {
+                font-size: 0.9rem;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .services-grid, .capabilities-grid, .timeline {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="navbar">
+            <a href="#" class="logo">3DS<span>Tech</span>Print</a>
+            <nav>
+                <a href="#servicos">Serviços</a>
+                <a href="#capacidades">Capacidades</a>
+                <a href="#processo">Processo</a>
+                <a href="#faq">FAQ</a>
+                <button class="btn-header" onclick="window.location.href='https://wa.me/5511941847108?text=Olá%2C%20vim%20pelo%20site%20da%203DS%20TechPrint%20e%20gostaria%20de%20um%20orçamento.'">Solicitar Orçamento</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-subtitle">Manufatura Aditiva Profissional</div>
+            <h1>Transforme seus <span>projetos</span> em <span>realidade tridimensional</span></h1>
+            <p class="hero-description">Serviços de impressão 3D de precisão com equipamentos profissionais, tolerâncias rígidas e materiais de engenharia. Da prototipagem rápida à produção sob demanda.</p>
+            <div class="hero-buttons">
+                <button class="btn-main" onclick="window.location.href='https://wa.me/5511941847108?text=Olá%2C%20vim%20pelo%20site%20da%203DS%20TechPrint%20e%20gostaria%20de%20um%20orçamento.'">
+                    <i class="fas fa-whatsapp"></i> Iniciar Projeto
+                </button>
+                <a href="#servicos" class="btn-secondary">
+                    <i class="fas fa-arrow-right"></i> Conhecer Serviços
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-value">+500</div>
+                    <div class="stat-label">Projetos Entregues</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">24h</div>
+                    <div class="stat-label">Resposta de Orçamento</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">8+</div>
+                    <div class="stat-label">Materiais Disponíveis</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="servicos">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Soluções</div>
+                <h2 class="section-title">Serviços Especializados</h2>
+                <p class="section-subtitle">Oferecemos soluções completas em manufatura aditiva, desde a consultoria técnica até a produção em larga escala.</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🔬</div>
+                    <h3>Prototipagem Rápida</h3>
+                    <p>Valide conceitos e acelere o desenvolvimento de produtos. Entregamos protótipos funcionais em prazos reduzidos, permitindo iterações rápidas e redução de custos.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">⚙️</div>
+                    <h3>Produção sob Demanda</h3>
+                    <p>Manufatura de pequenas até médias quantidades sem necessidade de ferramentaria. Ideal para customização, produtos de nicho e redução de estoque.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">🔧</div>
+                    <h3>Peças de Reposição</h3>
+                    <p>Recriamos peças danificadas, fora de linha ou descontinuadas através de engenharia reversa. Materiais técnicos para aplicações exigentes.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🎨</div>
+                    <h3>Peças Customizadas</h3>
+                    <p>Soluções personalizadas para necessidades específicas. Suporte técnico completo no desenvolvimento da melhor geometria e material.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🔍</div>
+                    <h3>Engenharia Reversa</h3>
+                    <p>Digitalização 3D de peças existentes e modelagem precisa. Perfeito para reprodução, análise ou otimização de componentes.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">📋</div>
+                    <h3>Consultoria Técnica</h3>
+                    <p>Orientação especializada sobre materiais, tolerâncias, geometria e viabilidade de manufatura. Otimizamos seus projetos para impressão 3D.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Capabilities Section -->
+    <section class="capabilities" id="capacidades">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Especificações</div>
+                <h2 class="section-title">Capacidades Técnicas</h2>
+                <p class="section-subtitle">Equipamentos de precisão profissional com tolerâncias rígidas e múltiplas opções de materiais.</p>
+            </div>
+
+            <div class="capabilities-grid">
+                <div class="capability-item">
+                    <strong>📏 Dimensão Máxima</strong>
+                    <p>300 × 300 × 300 mm por impressão. Peças maiores através de montagem ou segmentação.</p>
+                </div>
+
+                <div class="capability-item">
+                    <strong>🎯 Precisão</strong>
+                    <p>±0.2mm em dimensões críticas com controle dimensional rigoroso e acabamento profissional.</p>
+                </div>
+
+                <div class="capability-item">
+                    <strong>⚡ Tempo de Entrega</strong>
+                    <p>Orçamentos em 24h úteis. Produção conforme prazo acordado (2-7 dias úteis em média).</p>
+                </div>
+
+                <div class="capability-item">
+                    <strong>📁 Formatos Aceitos</strong>
+                    <p>STL, OBJ, STEP, 3MF. Suporte técnico para otimização de arquivos.</p>
+                </div>
+
+                <div class="capability-item">
+                    <strong>🌍 Cobertura</strong>
+                    <p>Entrega em todo Brasil via transportadoras especializadas com rastreamento.</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 4rem;">
+                <div class="section-header">
+                    <div class="section-label">Catálogo de Materiais</div>
+                    <h3 style="font-size: 1.8rem; margin-bottom: 2rem;">Opções de Filamentos Técnicos</h3>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+                    <div style="background: white; padding: 1.8rem; border-radius: 10px; border: 1px solid #e5e5e5;">
+                        <strong style="font-size: 1.1rem; color: var(--secondary); display: block; margin-bottom: 1rem;">Termoplásticos Padrão</strong>
+                        <p style="color: var(--gray); margin-bottom: 1rem; font-size: 0.95rem;">Para protótipos visuais e peças gerais sem requisitos críticos.</p>
+                        <div>
+                            <span class="material-badge">PLA</span>
+                            <span class="material-badge">PETG</span>
+                        </div>
+                    </div>
+
+                    <div style="background: white; padding: 1.8rem; border-radius: 10px; border: 1px solid #e5e5e5;">
+                        <strong style="font-size: 1.1rem; color: var(--secondary); display: block; margin-bottom: 1rem;">Engenharia Avançada</strong>
+                        <p style="color: var(--gray); margin-bottom: 1rem; font-size: 0.95rem;">Alta resistência térmica e mecânica para peças funcionais.</p>
+                        <div>
+                            <span class="material-badge">ABS</span>
+                            <span class="material-badge">ASA</span>
+                        </div>
+                    </div>
+
+                    <div style="background: white; padding: 1.8rem; border-radius: 10px; border: 1px solid #e5e5e5;">
+                        <strong style="font-size: 1.1rem; color: var(--secondary); display: block; margin-bottom: 1rem;">Elastômeros</strong>
+                        <p style="color: var(--gray); margin-bottom: 1rem; font-size: 0.95rem;">Flexibilidade e elasticidade para vedações e componentes deformáveis.</p>
+                        <div>
+                            <span class="material-badge">TPU</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process" id="processo">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Fluxo de Trabalho</div>
+                <h2 class="section-title">Como Trabalhamos</h2>
+                <p class="section-subtitle">Processo transparente e eficiente, do projeto à entrega do produto final.</p>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-step">
+                    <div class="step-circle">1</div>
+                    <h3>Submissão do Projeto</h3>
+                    <p>Envie seus arquivos (STL, STEP, OBJ) via WhatsApp ou email. Sem arquivo? Descrevemos sua ideia e oferecemos consultoria.</p>
+                </div>
+
+                <div class="timeline-step">
+                    <div class="step-circle">2</div>
+                    <h3>Análise Técnica</h3>
+                    <p>Nossa equipe avalia viabilidade, otimiza geometria, seleciona material ideal e calcula custos. Resposta em até 24h úteis.</p>
+                </div>
+
+                <div class="timeline-step">
+                    <div class="step-circle">3</div>
+                    <h3>Aprovação & Produção</h3>
+                    <p>Confirmada a cotação, iniciamos a impressão. Monitoramos em tempo real com controle de qualidade rigoroso.</p>
+                </div>
+
+                <div class="timeline-step">
+                    <div class="step-circle">4</div>
+                    <h3>Acabamento & Entrega</h3>
+                    <p>Processamento pós-impressão conforme necessário. Embalagem segura e envio rastreado para todo Brasil.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Dúvidas Comuns</div>
+                <h2 class="section-title">Perguntas Frequentes</h2>
+            </div>
+
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Qual é a tolerância das peças impressas?</span>
+                        <span class="faq-arrow">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Nossas máquinas atingem tolerâncias de ±0.2mm em dimensões críticas. Para requisitos mais rígidos, oferecemos processos pós-impressão como lixamento de precisão e acabamento controlado.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Não tenho arquivo 3D. Como procedo?</span>
+                        <span class="faq-arrow">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Oferecemos dois caminhos: para projetos simples, realizamos a modelagem interna. Para projetos complexos de engenharia, conectamos você com parceiros especializados em design 3D. Entre em contato para avaliarmos seu caso.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Qual o tamanho máximo que posso imprimir?</span>
+                        <span class="faq-arrow">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Cada impressora suporta até 300×300×300mm de impressão única. Para peças maiores, utilizamos técnicas de segmentação e montagem com adesivos de alta resistência ou encaixes mecânicos precisos.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Quanto tempo leva desde o orçamento até a entrega?</span>
+                        <span class="faq-arrow">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Respondemos orçamentos em até 24h úteis. Tempo de produção varia conforme complexidade e volume (geralmente 2-7 dias úteis). Entrega no Brasil via transportadora com rastreamento.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Fazem serviço de engenharia reversa?</span>
+                        <span class="faq-arrow">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Sim! Realizamos digitalização 3D de peças existentes usando scanners de precisão, gerando arquivos CAD precisos. Ideal para reprodução, análise ou otimização de componentes descontinuados.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Qual é a durabilidade das peças impressas?</span>
+                        <span class="faq-arrow">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Depende do material. PLA/PETG são boas para protótipos; ABS/ASA oferecem resistência mecânica e térmica superiores; TPU fornece elasticidade. Orientamos sobre o melhor material para sua aplicação específica.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2>Pronto para dar forma ao seu projeto?</h2>
+            <p>Solicite um orçamento sem compromisso. Nossa equipe analisará seu projeto e responderá em até 24 horas úteis.</p>
+            <a href="https://wa.me/5511941847108?text=Olá%2C%20vim%20pelo%20site%20da%203DS%20TechPrint%20e%20gostaria%20de%20um%20orçamento." class="btn-main">
+                <i class="fas fa-whatsapp"></i> Solicitar Orçamento
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>3DS TechPrint</h4>
+                <p>Serviços especializados em manufatura aditiva e engenharia de precisão. Transformamos ideias em soluções tridimensionais profissionais.</p>
+            </div>
+
+            <div class="footer-section">
+                <h4>Contato Direto</h4>
+                <a href="https://wa.me/5511941847108">
+                    <i class="fas fa-whatsapp" style="margin-right: 0.5rem;"></i>
+                    (11) 94184-7108
+                </a>
+                <a href="mailto:3ds.techprint@gmail.com">
+                    <i class="fas fa-envelope" style="margin-right: 0.5rem;"></i>
+                    3ds.techprint@gmail.com
+                </a>
+                <p style="font-size: 0.85rem; color: #999; margin-top: 1rem;">Horário: Segunda a Sexta<br>8h às 18h (Horário de Brasília)</p>
+            </div>
+
+            <div class="footer-section">
+                <h4>Conecte-se</h4>
+                <p style="margin-bottom: 1.5rem;">Acompanhe nossos projetos e novidades em nossas redes sociais.</p>
+                <div class="social-links">
+                    <a href="https://instagram.com/3dstechprint" title="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://wa.me/5511941847108" title="WhatsApp">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2024 3DS TechPrint. Todos os direitos reservados. | Manufatura Aditiva Profissional</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleFaq(element) {
+            const question = element;
+            const answer = element.nextElementSibling;
+            const isActive = question.classList.contains('active');
+
+            document.querySelectorAll('.faq-question').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.querySelectorAll('.faq-answer').forEach(item => {
+                item.classList.remove('active');
+            });
+
+            if (!isActive) {
+                question.classList.add('active');
+                answer.classList.add('active');
+            }
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
